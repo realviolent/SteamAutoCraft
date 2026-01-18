@@ -26,6 +26,7 @@ var pageRefreshTimeoutms     = pageRefreshTimeoutmsDef;
 var redirect                 = 0;
 var skipCraft                = 0;
 var steamAutoCraftVersion    = '1.6.2';
+var inside_autocraft_settings = false;
 
 // Badges
 var badgeLinks         = jQuery('.badge_details_set_favorite');
@@ -251,6 +252,7 @@ function addButton() {
 
         jQuery('#autocraft_settings').click(function(){ toggleSettings(); });
         jQuery('#autocraft_settings_close').click(function(){ toggleSettings(); });
+        initSettingsEvents();
 
         if (canCraftBadge == 1){
             jQuery('#autocraft').click(function(){ autoCraft(); });
@@ -316,6 +318,7 @@ function addButton() {
 
         jQuery('#autocraft_settings').click(function(){ toggleSettings(); });
         jQuery('#autocraft_settings_close').click(function(){ toggleSettings(); });
+        initSettingsEvents();
 
         if (canCraftBadge == 1){
             gamecardHrefLinks = jQuery('div').find('.badge_row .badge_craft_button');
@@ -486,22 +489,8 @@ function saveSettings() {
     }
 }
 
-// Settings toggle
-function toggleSettings() {
-    // Toggle the settings
-    jQuery('#autocraft_settings_div').toggle();
-    jQuery('#autocraft_settings_background_div').fadeToggle();
-
-    // Change look on view
-    if (jQuery('#autocraft_settings_div').is(':visible')) {
-        jQuery('#autocraft_settings').addClass('btn_disabled');
-    } else {
-        jQuery('#autocraft_settings').removeClass('btn_disabled');
-    }
-
-    // Close on outside click
-    var inside_autocraft_settings=false;
-
+// Initialize settings events
+function initSettingsEvents() {
     jQuery('#autocraft_settings_div').hover(function(){
         inside_autocraft_settings=true;
     }, function(){
@@ -515,4 +504,21 @@ function toggleSettings() {
             jQuery('#autocraft_settings').removeClass('btn_disabled');
         }
     });
+}
+
+// Settings toggle
+function toggleSettings() {
+    // Reset state
+    inside_autocraft_settings = false;
+
+    // Toggle the settings
+    jQuery('#autocraft_settings_div').toggle();
+    jQuery('#autocraft_settings_background_div').fadeToggle();
+
+    // Change look on view
+    if (jQuery('#autocraft_settings_div').is(':visible')) {
+        jQuery('#autocraft_settings').addClass('btn_disabled');
+    } else {
+        jQuery('#autocraft_settings').removeClass('btn_disabled');
+    }
 }
