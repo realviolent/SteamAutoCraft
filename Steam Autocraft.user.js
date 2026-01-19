@@ -318,7 +318,7 @@ function addButton() {
         jQuery('#autocraft_settings_close').click(function(){ toggleSettings(); });
 
         if (canCraftBadge == 1){
-            gamecardHrefLinks = jQuery('div').find('.badge_row .badge_craft_button');
+            gamecardHrefLinks = jQuery('.badge_row .badge_craft_button');
             gamecardHref = gamecardHrefLinks[0];
             if (typeof gamecardHref !== 'undefined') {
                 jQuery('#autocraft').removeClass('btn_disabled');
@@ -369,7 +369,7 @@ function checkBlacklist() {
     var re        = new RegExp(regex);
 
     // Get badge links
-    gamecardHrefLinks = jQuery('div').find('.badge_row .badge_craft_button');
+    gamecardHrefLinks = jQuery('.badge_row .badge_craft_button');
     gamecardHrefLinks.each(function() {
         gamecardHrefLink = jQuery(this).attr('href');
 
